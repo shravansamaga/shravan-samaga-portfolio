@@ -3,581 +3,752 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Shravan Samaga | Portfolio</title>
+<title>Shravan Samaga | Robotics & AI Engineer</title>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+:root {
+    --bg: #070708;
+    --surface: #111114;
+    --surface-hover: #18181d;
+    --border: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.35);
+    --text-main: #f4f4f6;
+    --text-muted: #9ca3af;
+    --accent: #38bdf8;
 }
 
-html{
-    scroll-behavior:smooth;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    background:black;
-    color:white;
-    font-family:Arial, Helvetica, sans-serif;
-    overflow-x:hidden;
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
 /* Navbar */
-
-nav{
-    width:100%;
-    padding:25px 8%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    position:fixed;
-    top:0;
-    background:black;
-    border-bottom:1px solid rgba(255,255,255,0.08);
-    z-index:1000;
+nav {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    background: rgba(7, 7, 8, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
 }
 
-.logo{
-    font-size:1.2rem;
-    font-weight:bold;
-    letter-spacing:2px;
+.logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
-.nav-links{
-    display:flex;
-    gap:25px;
+.nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
 }
 
-.nav-links a{
-    color:#bdbdbd;
-    text-decoration:none;
-    transition:0.3s;
-    font-size:0.95rem;
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: 0.25s;
+    font-size: 0.92rem;
 }
 
-.nav-links a:hover{
-    color:white;
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+.btn-resume {
+    padding: 8px 16px;
+    border: 1px solid var(--text-main);
+    border-radius: 4px;
+    color: var(--text-main) !important;
+    font-weight: 500;
+}
+
+.btn-resume:hover {
+    background: var(--text-main);
+    color: var(--bg) !important;
 }
 
 /* Hero */
-
-.hero{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    padding:0 8%;
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 8% 80px;
+    max-width: 1200px;
 }
 
-.hero h1{
-    font-size:5rem;
-    line-height:1;
-    max-width:700px;
-    margin-bottom:25px;
+.profile-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 28px;
+    border: 2px solid var(--border-hover);
+    filter: grayscale(30%);
+    transition: 0.4s;
 }
 
-.hero p{
-    color:#9f9f9f;
-    font-size:1.1rem;
-    max-width:700px;
-    line-height:1.8;
+.profile-image:hover {
+    filter: grayscale(0%);
+    transform: scale(1.03);
 }
 
-.links{
-    margin-top:40px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:25px;
+.badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 600;
 }
 
-.links a{
-    color:white;
-    text-decoration:none;
-    border-bottom:1px solid white;
-    padding-bottom:3px;
-    transition:0.3s;
+.hero h1 {
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
 }
 
-.links a:hover{
-    opacity:0.6;
+.hero h2 {
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 400;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 680px;
+    line-height: 1.75;
+}
+
+.links {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.links a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-hover);
+    padding-bottom: 4px;
+    font-size: 0.95rem;
+    transition: 0.25s;
+}
+
+.links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 /* Sections */
-
-.section{
-    padding:120px 8%;
+.section {
+    padding: 100px 8%;
+    max-width: 1300px;
 }
 
-.section-title{
-    font-size:2.5rem;
-    margin-bottom:50px;
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-title::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    max-width: 200px;
+    background: var(--border);
+}
+
+/* Experience Timeline */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.timeline-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 6px;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.timeline-header h3 {
+    font-size: 1.2rem;
+}
+
+.timeline-meta {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.timeline-item ul {
+    padding-left: 18px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.timeline-item li {
+    margin-bottom: 8px;
 }
 
 /* Cards */
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:30px;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
 }
 
-.card{
-    border:1px solid rgba(255,255,255,0.08);
-    padding:30px;
-    cursor:pointer;
-    transition:0.4s;
-    background:#050505;
+.card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.card:hover{
-    transform:translateY(-8px);
-    border-color:white;
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
 }
 
-.card h3{
-    margin-bottom:20px;
-    font-size:1.3rem;
+.card-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
 }
 
-.card p{
-    color:#8f8f8f;
-    line-height:1.7;
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    line-height: 1.35;
 }
 
-/* Skills */
-
-.skills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:15px;
+.card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
 }
 
-.skill{
-    padding:12px 20px;
-    border:1px solid rgba(255,255,255,0.1);
-    color:#d0d0d0;
-    transition:0.3s;
+.card-footer {
+    font-size: 0.82rem;
+    color: var(--text-main);
+    opacity: 0.8;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
 }
 
-/* Popup */
-
-.popup{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100vh;
-    background:rgba(0,0,0,0.8);
-
-    display:none;
-    justify-content:center;
-    align-items:center;
-
-    z-index:2000;
+/* Categorized Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
 }
 
-.popup-content{
-    width:90%;
-    max-width:600px;
-    background:#0a0a0a;
-    border:1px solid rgba(255,255,255,0.1);
-    padding:40px;
-    position:relative;
+.skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 6px;
 }
 
-.close{
-    position:absolute;
-    right:20px;
-    top:15px;
-    font-size:1.5rem;
-    cursor:pointer;
+.skill-group h3 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 600;
 }
 
-.popup-content h2{
-    margin-bottom:20px;
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.popup-content p{
-    color:#b0b0b0;
-    line-height:1.8;
+.skill {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.02);
 }
 
-/* Footer */
-
-footer{
-    padding:40px;
-    text-align:center;
-    color:#777;
-    border-top:1px solid rgba(255,255,255,0.08);
+/* Popup Modal */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2000;
 }
 
-/* Responsive */
+.popup-content {
+    width: 100%;
+    max-width: 620px;
+    background: #121215;
+    border: 1px solid var(--border-hover);
+    border-radius: 8px;
+    padding: 36px;
+    position: relative;
+}
 
-@media(max-width:768px){
+.close {
+    position: absolute;
+    right: 22px;
+    top: 18px;
+    font-size: 1.6rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
 
-    .hero h1{
-        font-size:3rem;
+.close:hover {
+    color: var(--text-main);
+}
+
+.popup-content h2 {
+    margin-bottom: 10px;
+    padding-right: 25px;
+}
+
+.popup-stack {
+    color: var(--accent);
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+    font-weight: 500;
+}
+
+.popup-content p {
+    color: #d1d5db;
+    line-height: 1.75;
+    margin-bottom: 24px;
+}
+
+.popup-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background: var(--text-main);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 4px;
+}
+
+footer {
+    padding: 40px 8%;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 5%;
     }
-
-    nav{
-        flex-direction:column;
-        gap:20px;
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
     }
-
-    .nav-links{
-        flex-wrap:wrap;
-        justify-content:center;
+    .section {
+        padding: 80px 6%;
     }
-
 }
-
-.project-image{
-    width:100%;
-    height:180px;
-
-    object-fit:cover;
-
-    margin-bottom:20px;
-
-    filter:grayscale(100%);
-
-    transition:0.4s;
-}
-
-.project-image:hover{
-    filter:grayscale(0%);
-}
-
-.profile-image{
-    width:140px;
-    height:140px;
-
-    object-fit:cover;
-
-    border-radius:50%;
-
-    margin-bottom:40px;
-
-    border:1px solid rgba(255,255,255,0.1);
-
-    filter:grayscale(100%);
-
-    transition:0.4s;
-}
-
-.profile-image:hover{
-    filter:grayscale(0%);
-    transform:scale(1.03);
-}
-
 </style>
 </head>
 
 <body>
 
 <!-- Navbar -->
-
 <nav>
-
-    <div class="logo">
-        PORTFOLIO
-    </div>
-
+    <div class="logo">SHRAVAN SAMAGA</div>
     <div class="nav-links">
         <a href="#about">About</a>
-        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certifications</a>
         <a href="#contact">Contact</a>
+        <a href="resume.pdf" target="_blank" class="btn-resume">Resume ↗</a>
     </div>
-
 </nav>
 
 <!-- Hero -->
-
 <section class="hero">
-<img src="images/profile.jpg"
-    alt="Profile Image"
-    class="profile-image">
-<h1>
-        SHRAVAN SAMAGA
-    </h1>
-    <h2>
-        B.TECH in Robotics & AI 
-    </h2>
-
+    <img src="images/profile.jpg" alt="Shravan Samaga" class="profile-image">
+    <span class="badge">Robotics • Computer Vision • Embedded Systems</span>
+    <h1>SHRAVAN SAMAGA</h1>
+    <h2>B.E. in Robotics & Artificial Intelligence — NMAMIT, Nitte (CGPA: 8.06)</h2>
     <p>
-        Engineering student seeking to apply skills in robotics, machine learning,
-        embedded systems and software development.
+        Engineering undergraduate specializing in autonomous mobile robotics, computer vision,
+        force-controlled robotic simulation, and embedded hardware prototyping. Experienced in
+        bridging mechanical CAD design, microcontroller integration, and deep learning models.
     </p>
 
     <div class="links">
-
-        <a href="https://www.linkedin.com/in/shravan-samaga-267982312" target="_blank">
-            linkedin.com/in/shravan-samaga-267982312
-        </a>
-<a href="https://github.com/Shravan888s" target="_blank">
-            https://github.com/Shravan888s
-        </a>
-
-
-        <a href="mailto:shravansamaga8@gmail.com">
-            shravansamaga8@gmail.com
-        </a>
-
-        <a href="tel:+919916015897">
-            +91 9916015897
-        </a>
-
+        <a href="https://github.com/Shravan888s" target="_blank">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/shravan-samaga-267982312" target="_blank">LinkedIn ↗</a>
+        <a href="mailto:shravansamaga8@gmail.com">shravansamaga8@gmail.com</a>
+        <a href="tel:+919916015897">+91 9916015897</a>
     </div>
-
 </section>
 
 <!-- About -->
-
 <section class="section" id="about">
-
-    <h2 class="section-title">
-        About
-    </h2>
-
-    <p style="max-width:800px; color:#b0b0b0; line-height:1.9;">
-        I am currently pursuing B.Tech in Robotics and AI at NMAMIT, Nitte.
-        My interests include machine learning, robotics systems,
-        embedded programming, computer vision, and full stack web development.
-        I enjoy creating software and hardware systems that solve real-world problems.
+    <h2 class="section-title">About</h2>
+    <p style="max-width:820px; color:var(--text-muted); line-height:1.85; font-size:1.02rem;">
+        I am pursuing a Bachelor of Engineering in Robotics and Artificial Intelligence at NMAM Institute of Technology, Nitte (2023–2027).
+        My work spans end-to-end robotics development—from 3D CAD modelling in Fusion 360 and PCB design in KiCad to ROS 2 navigation,
+        MATLAB force-control simulations, and real-time YOLO computer vision pipelines. I am also actively learning Japanese and preparing
+        for global engineering and precision manufacturing roles.
     </p>
-
 </section>
 
-<!-- Skills -->
+<!-- Experience -->
+<section class="section" id="experience">
+    <h2 class="section-title">Internships</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-header">
+                <h3>Software Development Intern — Manipal Technologies Limited</h3>
+                <span class="timeline-meta">2 Months</span>
+            </div>
+            <ul>
+                <li>Developed a full-stack SSL Certificate Management web application for tracking and storing digital certificates using React.js, Node.js, and SQL.</li>
+                <li>Built a Python desktop utility (Tkinter, PIL) featuring automated image resizing, subject segmentation, and background blur processing.</li>
+            </ul>
+        </div>
 
-<section class="section" id="skills">
-
-    <h2 class="section-title">
-        Skills
-    </h2>
-
-    <div class="skills">
-
-        <div class="skill">C</div>
-        <div class="skill">C++</div>
-        <div class="skill">Python</div>
-        <div class="skill">JavaScript</div>
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">React</div>
-        <div class="skill">Node.js</div>
-        <div class="skill">OpenCV</div>
-        <div class="skill">TensorFlow</div>
-        <div class="skill">Machine Learning</div>
-        <div class="skill">Embedded Systems</div>
-
+        <div class="timeline-item">
+            <div class="timeline-header">
+                <h3>Robotics Project Intern — Experimind Labs</h3>
+                <span class="timeline-meta">1 Month</span>
+            </div>
+            <ul>
+                <li>Developed a real-time currency identification system with a graphical user interface using Python, OpenCV, and YOLO.</li>
+                <li>Tested educational electronics and robotics kits, performing soldering, sensor integration, component-level fault diagnosis, and hardware troubleshooting.</li>
+            </ul>
+        </div>
     </div>
-
-</section>
-
-<!-- Certificates -->
-
-<section class="section" id="certificates">
-
-    <h2 class="section-title">
-        Certificates
-    </h2>
-
-    <div class="cards">
-
-        <div class="card"
-        onclick="openPopup(
-
-        'NPTEL: Cyber Physical Systems',
-        'Completed certification focused on cyber physical systems, intelligent systems integration, embedded computation, and real-time engineering applications.'
-        )">
-           
-
-            <h3>NPTEL</h3>
-
-            <p>
-                Cyber Physical Systems
-            </p>
-
-        </div>
-
-        <div class="card"
-        onclick="openPopup(
-        'MathWorks Certifications',
-        'Completed certifications in Machine Learning, Reinforcement Learning, and MATLAB fundamentals using MathWorks learning platforms.'
-        )">
-
-            <h3>MathWorks</h3>
-
-            <p>
-                Machine Learning • MATLAB
-            </p>
-
-        </div>
-
-        <div class="card"
-        onclick="openPopup(
-        'Robotics Club NMAMIT',
-        'Completed technical workshops in Fusion 360 and KiCad focused on CAD design and PCB development.'
-        )">
-
-            <h3>Robotics Club</h3>
-
-            <p>
-                Fusion 360 • KiCad
-            </p>
-
-        </div>
-
-        <div class="card"
-        onclick="openPopup(
-        'CSI NMAMIT Workshop',
-        'Participated in networking and systems workshop covering computer networks, systems concepts, and practical implementation.'
-        )">
-
-            <h3>CSI NMAMIT</h3>
-
-            <p>
-                Networking and Systems
-            </p>
-
-        </div>
-
-    </div>
-
 </section>
 
 <!-- Projects -->
-
 <section class="section" id="projects">
-
-    <h2 class="section-title">
-        Projects
-    </h2>
-
+    <h2 class="section-title">Featured Projects</h2>
     <div class="cards">
 
-        <div class="card"
-        onclick="openPopup(
-        'Currency Detection System',
-        'A real-time currency detection system developed using Python and OpenCV. The application identifies different currencies through image processing and computer vision techniques while providing a desktop-based user interface.'
+        <div class="card" onclick="openPopup(
+            'Multi-Scale YOLO Fish Detection Using a Drone',
+            'YOLOv11 • Computer Vision • Raspberry Pi • Pixhawk',
+            'Developed a computer vision pipeline using YOLOv11 (Nano, Small, and Medium variants) to detect and classify fish species from aerial imagery, achieving 96.8% mAP@50, 96.8% precision, and 93.7% recall. Currently integrating the model onto a Raspberry Pi paired with a Pixhawk flight controller for automated drone monitoring.',
+            'https://github.com/Shravan888s'
         )">
-
-            <h3>Currency Detection System</h3>
-
-            <p>
-                Python • OpenCV • Computer Vision
-            </p>
-
+            <div>
+                <span class="card-tag">Computer Vision & UAV</span>
+                <h3>Multi-Scale YOLOv11 Fish Detection Drone</h3>
+                <p>Aerial fish detection and species classification pipeline achieving 96.8% mAP@50, transitioning to Raspberry Pi & Pixhawk hardware.</p>
+            </div>
+            <div class="card-footer">Click for details →</div>
         </div>
 
-        <div class="card"
-        onclick="openPopup(
-        'Background Blur Application',
-        'An image processing application that performs subject segmentation and creates background blur effects automatically using computer vision algorithms.'
+        <div class="card" onclick="openPopup(
+            'Hybrid Force/Motion-Controlled Robotic Ultrasound Scanner',
+            'MATLAB • Robotics Kinematics • Force Control Simulation',
+            'Simulated a 3-DOF robotic manipulator in MATLAB programmed to move an ultrasound probe along a continuous scanning trajectory over a virtual patient surface while maintaining a target 4 N contact force. Achieved a mean contact force of 4.001 N using simulated force-feedback sensors.',
+            'https://github.com/Shravan888s'
         )">
-
-            <h3>Background Blur Application</h3>
-
-            <p>
-                Python • Image Processing
-            </p>
-
+            <div>
+                <span class="card-tag">Medical Robotics Simulation</span>
+                <h3>Robotic Ultrasound Vascular Scanner</h3>
+                <p>3-DOF manipulator simulation maintaining 4.001 N mean contact force against a 4 N target across continuous scanning paths.</p>
+            </div>
+            <div class="card-footer">Click for details →</div>
         </div>
 
-        <div class="card"
-        onclick="openPopup(
-        'Autonomous Skid-Steering Vehicle',
-        'A robotics project involving the design and control of an autonomous skid-steering mobile robot capable of navigation and autonomous movement.'
+        <div class="card" onclick="openPopup(
+            'Robot Position and Path Accuracy Analysis (Ongoing)',
+            'Sensor Fusion • Vision Tracking • Magnetic Encoders',
+            'Evaluating trajectory tracking accuracy on a four-wheeled mobile robot by fusing external camera-based fiducial marker tracking with onboard magnetic odometry sensors to quantify drift and minimize path-following error.',
+            'https://github.com/Shravan888s'
         )">
+            <div>
+                <span class="card-tag">Ongoing Research</span>
+                <h3>Robot Position & Path Accuracy Analysis</h3>
+                <p>Comparing vision-based marker localization with magnetic distance sensors to reduce mobile robot trajectory drift.</p>
+            </div>
+            <div class="card-footer">Click for details →</div>
+        </div>
 
-            <h3>Autonomous Vehicle</h3>
+        <div class="card" onclick="openPopup(
+            'Battery Capacity Retention Prediction',
+            'Machine Learning • RBFNN • MLP • Python',
+            'Built neural network regression models to forecast lithium-ion battery state-of-health using temperature, internal resistance, charge cycles, and fast-charging metrics. Achieved 98.16% prediction accuracy with RBFNN and 97.55% with MLP.',
+            'https://github.com/Shravan888s'
+        )">
+            <div>
+                <span class="card-tag">Predictive ML</span>
+                <h3>Battery Capacity Retention Prediction</h3>
+                <p>Predicted battery degradation across charge cycles with 98.16% accuracy using Radial Basis Function Neural Networks.</p>
+            </div>
+            <div class="card-footer">Click for details →</div>
+        </div>
 
-            <p>
-                Robotics • Control Systems
-            </p>
+        <div class="card" onclick="openPopup(
+            'Reinforcement Learning in Algorithmic Trading',
+            'Reinforcement Learning • Quantitative Finance • Python',
+            'Trained an RL trading agent across 1,200+ episodes using historical data from 145 NSE-listed equities, optimizing risk-adjusted returns by factoring in volatility, drawdowns, and transaction fees. Recorded ~18.5% test returns with a 2.1% maximum drawdown.',
+            'https://github.com/Shravan888s'
+        )">
+            <div>
+                <span class="card-tag">Reinforcement Learning</span>
+                <h3>RL Quantitative Trading Agent</h3>
+                <p>Trained over 1,200+ episodes on 145 NSE stocks, achieving ~18.5% returns with a 2.1% max drawdown.</p>
+            </div>
+            <div class="card-footer">Click for details →</div>
+        </div>
 
+        <div class="card" onclick="openPopup(
+            'Autonomous 4-Wheel Skid-Steering Mobile Robot',
+            'Mobile Robotics • Control Systems • Embedded C++',
+            'Designed and programmed a four-wheel skid-steering mobile robot platform focusing on differential wheel kinematics, motor control, and autonomous navigation.',
+            'https://github.com/Shravan888s'
+        )">
+            <div>
+                <span class="card-tag">Hardware & Control</span>
+                <h3>Autonomous Skid-Steering Robot</h3>
+                <p>Four-wheeled mobile robot platform engineered for skid-steering kinematics and autonomous navigation control.</p>
+            </div>
+            <div class="card-footer">Click for details →</div>
         </div>
 
     </div>
+</section>
 
+<!-- Skills -->
+<section class="section" id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+
+        <div class="skill-group">
+            <h3>Robotics & Simulation</h3>
+            <div class="skills">
+                <div class="skill">ROS 2</div>
+                <div class="skill">Gazebo</div>
+                <div class="skill">MATLAB</div>
+                <div class="skill">Robot Kinematics</div>
+                <div class="skill">Motion Planning</div>
+                <div class="skill">ABB OmniCore</div>
+            </div>
+        </div>
+
+        <div class="skill-group">
+            <h3>Embedded & Hardware</h3>
+            <div class="skills">
+                <div class="skill">Arduino</div>
+                <div class="skill">Raspberry Pi</div>
+                <div class="skill">Pixhawk</div>
+                <div class="skill">KiCad (PCB)</div>
+                <div class="skill">Circuit Design</div>
+                <div class="skill">Soldering & Debug</div>
+            </div>
+        </div>
+
+        <div class="skill-group">
+            <h3>Mechanical CAD & Prototyping</h3>
+            <div class="skills">
+                <div class="skill">Fusion 360</div>
+                <div class="skill">CATIA</div>
+                <div class="skill">3D Modelling</div>
+                <div class="skill">Motion Analysis</div>
+                <div class="skill">3D Printing</div>
+            </div>
+        </div>
+
+        <div class="skill-group">
+            <h3>AI, Vision & Software</h3>
+            <div class="skills">
+                <div class="skill">Python</div>
+                <div class="skill">C / C++</div>
+                <div class="skill">YOLOv11</div>
+                <div class="skill">OpenCV</div>
+                <div class="skill">TensorFlow</div>
+                <div class="skill">React.js / Node.js</div>
+                <div class="skill">SQL</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Certificates -->
+<section class="section" id="certificates">
+    <h2 class="section-title">Certifications & Workshops</h2>
+    <div class="cards">
+
+        <div class="card" onclick="openPopup(
+            'ABB Robotics Global Certification (Ongoing)',
+            'Industrial Robotics • ABB GoFa • OmniCore Controller',
+            'Hands-on training on the ABB GoFa collaborative robot, covering industrial robotic programming, safety configuration, and automated material handling using the OmniCore controller.',
+            ''
+        )">
+            <div>
+                <span class="card-tag">Ongoing</span>
+                <h3>ABB Robotics Global Certification</h3>
+                <p>ABB GoFa Cobot • OmniCore • Material Handling</p>
+            </div>
+        </div>
+
+        <div class="card" onclick="openPopup(
+            'MathWorks Technical Certifications',
+            'MATLAB • Machine Learning • Deep Learning • RL',
+            'Completed specialized MathWorks training tracks in MATLAB, Machine Learning, Reinforcement Learning, Deep Learning, and Image Processing.',
+            ''
+        )">
+            <div>
+                <span class="card-tag">Certification</span>
+                <h3>MathWorks</h3>
+                <p>MATLAB • ML • Deep Learning • Reinforcement Learning</p>
+            </div>
+        </div>
+
+        <div class="card" onclick="openPopup(
+            'NPTEL: Cyber-Physical Systems',
+            'Embedded Computation • Sensors • Real-Time Systems',
+            'Completed coursework covering the integration of computational algorithms, sensor networks, and physical mechanical systems.',
+            ''
+        )">
+            <div>
+                <span class="card-tag">Certification</span>
+                <h3>NPTEL</h3>
+                <p>Cyber-Physical Systems</p>
+            </div>
+        </div>
+
+        <div class="card" onclick="openPopup(
+            'Hardware, CAD & Computer Vision Workshops',
+            'Fusion 360 • KiCad • YOLO Robotics',
+            'Completed technical workshops in PCB Design (KiCad), 3D Design & Motion Analysis of a Two-Link Robotic Arm Gripper (Fusion 360), and an 18-hour workshop on Computer Vision & Deep Learning for Robotics.',
+            ''
+        )">
+            <div>
+                <span class="card-tag">Workshops</span>
+                <h3>CAD, PCB & Robotics Vision</h3>
+                <p>Fusion 360 • KiCad • 18-Hr CV & YOLO Workshop</p>
+            </div>
+        </div>
+
+    </div>
 </section>
 
 <!-- Contact -->
-
 <section class="section" id="contact">
-
-    <h2 class="section-title">
-        Contact
-    </h2>
-
+    <h2 class="section-title">Contact</h2>
+    <p style="color:var(--text-muted); margin-bottom:24px;">
+        Open to robotics, computer vision, and embedded systems internships or engineering roles.
+    </p>
     <div class="links">
-
-        <a href="mailto:shravansamaga8@gmail.com">
-            shravansamaga8@gmail.com
-        </a>
-
-        <a href="https://www.linkedin.com/in/shravan-samaga-267982312" target="_blank">
-            linkedin.com/in/shravan-samaga-267982312
-        </a>
-
+        <a href="mailto:shravansamaga8@gmail.com">shravansamaga8@gmail.com</a>
+        <a href="https://www.linkedin.com/in/shravan-samaga-267982312" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Shravan888s" target="_blank">GitHub</a>
+        <a href="tel:+919916015897">+91 9916015897</a>
     </div>
-
 </section>
 
 <!-- Popup -->
-
 <div class="popup" id="popup">
-
     <div class="popup-content">
-
-        <div class="close" onclick="closePopup()">
-            ×
-        </div>
-
+        <div class="close" onclick="closePopup()">×</div>
         <h2 id="popup-title"></h2>
-
+        <div class="popup-stack" id="popup-stack"></div>
         <p id="popup-text"></p>
-
+        <a id="popup-link" class="popup-link" href="#" target="_blank">View on GitHub ↗</a>
     </div>
-
 </div>
 
-<!-- Footer -->
-
 <footer>
-    Minimal Portfolio • 2026
+    Shravan Samaga • Robotics & AI Portfolio • 2026
 </footer>
 
 <script>
-
-function openPopup(title, text){
-
+function openPopup(title, stack, text, url) {
     document.getElementById("popup").style.display = "flex";
-
     document.getElementById("popup-title").innerText = title;
-
+    document.getElementById("popup-stack").innerText = stack;
     document.getElementById("popup-text").innerText = text;
-}
 
-function closePopup(){
-
-    document.getElementById("popup").style.display = "none";
-}
-
-window.onclick = function(event){
-
-    let popup = document.getElementById("popup");
-
-    if(event.target === popup){
-        popup.style.display = "none";
+    const linkBtn = document.getElementById("popup-link");
+    if (url) {
+        linkBtn.style.display = "inline-block";
+        linkBtn.href = url;
+    } else {
+        linkBtn.style.display = "none";
     }
 }
 
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const popup = document.getElementById("popup");
+    if (event.target === popup) {
+        popup.style.display = "none";
+    }
+}
 </script>
 
 </body>
